@@ -1,0 +1,130 @@
+{
+  "name": "vscode-hex-color-picker",
+  "displayName": "HEX Color Picker & Color Studio (Alt+C)",
+  "description": "Быстрая вставка HEX-цвета (\"#1B1F2A\"), интерактивная панель HEX Color Studio с пресетами, пипеткой и живым редактированием по Alt+C, а также улучшенная нативная палитра с переключением форматов (\"#1B1F2A\" <-> Qt.rgba <-> #1B1F2A).",
+  "version": "0.1.0",
+  "publisher": "marus",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages",
+    "Formatters"
+  ],
+  "keywords": [
+    "color",
+    "hex",
+    "picker",
+    "qml",
+    "qt",
+    "c++",
+    "alt+c"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "hexColorPicker.insertOrPickColor",
+        "title": "HEX Color: Вставить цвет и открыть Color Studio (Alt+C)",
+        "category": "HEX Color"
+      },
+      {
+        "command": "hexColorPicker.openNativePicker",
+        "title": "HEX Color: Вставить цвет и открыть компактную палитру (Alt+Shift+C)",
+        "category": "HEX Color"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "hexColorPicker.insertOrPickColor",
+        "key": "alt+c",
+        "when": "editorTextFocus && !editorReadonly"
+      },
+      {
+        "command": "hexColorPicker.openNativePicker",
+        "key": "alt+shift+c",
+        "when": "editorTextFocus && !editorReadonly"
+      }
+    ],
+    "configuration": {
+      "title": "HEX Color Picker",
+      "properties": {
+        "hexColorPicker.defaultColor": {
+          "type": "string",
+          "default": "#1B1F2A",
+          "description": "HEX-цвет по умолчанию, который вставляется при нажатии Alt+C."
+        },
+        "hexColorPicker.uppercase": {
+          "type": "boolean",
+          "default": true,
+          "description": "Форматировать HEX-коды в верхнем регистре (#1B1F2A)."
+        },
+        "hexColorPicker.alphaPosition": {
+          "type": "string",
+          "enum": [
+            "prefix",
+            "suffix"
+          ],
+          "default": "prefix",
+          "enumDescriptions": [
+            "Формат Qt/QML: #AARRGGBB (альфа-канал спереди)",
+            "Веб-формат CSS: #RRGGBBAA (альфа-канал в конце)"
+          ],
+          "description": "Позиция альфа-канала при прозрачности меньше 100%."
+        },
+        "hexColorPicker.wrapInQuotes": {
+          "type": "boolean",
+          "default": true,
+          "description": "Оборачивать вставляемый HEX-цвет в двойные кавычки (\"#1B1F2A\"), если курсор еще не находится внутри кавычек."
+        },
+        "hexColorPicker.customColors": {
+          "type": "array",
+          "default": [
+            {
+              "name": "App Background",
+              "color": "#12141A"
+            },
+            {
+              "name": "Card Surface",
+              "color": "#1B1F2A"
+            },
+            {
+              "name": "Primary Blue",
+              "color": "#3BB2F6"
+            },
+            {
+              "name": "Online Green",
+              "color": "#22C55E"
+            },
+            {
+              "name": "Text Primary",
+              "color": "#E2E8F0"
+            },
+            {
+              "name": "Text Muted",
+              "color": "#94A3B8"
+            },
+            {
+              "name": "Accent Sky",
+              "color": "#60A5FA"
+            },
+            {
+              "name": "Frost Emerald",
+              "color": "#52B788"
+            }
+          ],
+          "description": "Пользовательский список сохраненных цветов (можно передавать строки \"#RRGGBB\" или объекты { \"name\": \"Название\", \"color\": \"#RRGGBB\" })."
+        },
+        "hexColorPicker.customPalettes": {
+          "type": "object",
+          "default": {},
+          "description": "Дополнительные пользовательские именованные палитры в формате: { \"Моя палитра\": [\"#1B1F2A\", \"#3BB2F6\"] }."
+        }
+      }
+    }
+  }
+}

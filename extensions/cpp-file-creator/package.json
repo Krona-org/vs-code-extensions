@@ -1,0 +1,81 @@
+{
+  "name": "cpp-file-creator",
+  "displayName": "C++ File Creator",
+  "description": "Быстрое создание парных .cpp и .h файлов, а также переход и создание определений методов с учетом пространств имен",
+  "version": "1.2.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onCommand:cpp-creator.createCppFile",
+    "onCommand:cpp-creator.createHeaderFile",
+    "onCommand:cpp-creator.revealDefinition"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "cpp-creator.createCppFile",
+        "title": "Создать .cpp файл"
+      },
+      {
+        "command": "cpp-creator.createHeaderFile",
+        "title": "Создать .h файл"
+      },
+      {
+        "command": "cpp-creator.revealDefinition",
+        "title": "Перейти к определению"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "cpp-creator.createCppFile",
+          "when": "resourceExtname == .h || resourceExtname == .hpp || resourceExtname == .hxx || resourceExtname == .hh || resourceExtname == .H || resourceExtname == .HPP",
+          "group": "7_modification@0"
+        },
+        {
+          "command": "cpp-creator.createHeaderFile",
+          "when": "resourceExtname == .cpp || resourceExtname == .cxx || resourceExtname == .cc || resourceExtname == .CPP || resourceExtname == .CXX",
+          "group": "7_modification@0"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "cpp-creator.revealDefinition",
+          "when": "editorTextFocus && (resourceExtname == .h || resourceExtname == .hpp || resourceExtname == .hxx || resourceExtname == .hh || resourceExtname == .H || resourceExtname == .HPP)",
+          "group": "10_navigation@1"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "cpp-creator.revealDefinition",
+        "key": "f12",
+        "mac": "f12",
+        "when": "editorTextFocus && (resourceExtname == .h || resourceExtname == .hpp || resourceExtname == .hxx || resourceExtname == .hh || resourceExtname == .H || resourceExtname == .HPP)"
+      },
+      {
+        "command": "cpp-creator.createCppFile",
+        "key": "alt+c",
+        "mac": "alt+c",
+        "when": "resourceExtname == .h || resourceExtname == .hpp || resourceExtname == .hxx || resourceExtname == .hh || resourceExtname == .H || resourceExtname == .HPP"
+      },
+      {
+        "command": "cpp-creator.createHeaderFile",
+        "key": "alt+h",
+        "mac": "alt+h",
+        "when": "resourceExtname == .cpp || resourceExtname == .cxx || resourceExtname == .cc || resourceExtname == .CPP || resourceExtname == .CXX"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node build-vsix.js",
+    "install-ext": "node build-vsix.js && code --install-extension cpp-file-creator-1.0.0.vsix --force"
+  }
+}

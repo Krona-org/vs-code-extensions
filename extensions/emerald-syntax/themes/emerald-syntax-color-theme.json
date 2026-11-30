@@ -1,0 +1,169 @@
+{
+  "$schema": "vscode://schemas/color-theme",
+  "name": "Emerald Syntax",
+  "type": "dark",
+  "colors": {},
+  "semanticHighlighting": true,
+  "semanticTokenColors": {
+    "class": "#52b788",
+    "struct": "#52b788",
+    "enum": "#40916c",
+    "type": "#52b788",
+    "function": "#74c69d",
+    "method": "#74c69d",
+    "parameter": {
+      "foreground": "#95d5b2",
+      "fontStyle": "italic",
+      "italic": true
+    },
+    "variable": "#e2e8f0",
+    "property": "#7dd3fc",
+    "macro": "#4ecdc4",
+    "namespace": {
+      "foreground": "#e5c890",
+      "fontStyle": "italic",
+      "italic": true
+    },
+    "keyword": {
+      "foreground": "#7aa2f7",
+      "fontStyle": "italic",
+      "italic": true
+    }
+  },
+  "tokenColors": [
+    {
+      "name": "Comments in soft italic pine",
+      "scope": [
+        "comment",
+        "punctuation.definition.comment"
+      ],
+      "settings": {
+        "foreground": "#4d6b5b",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Keywords & Flow - cool italic sky",
+      "scope": [
+        "keyword",
+        "keyword.control",
+        "storage.type",
+        "storage.modifier"
+      ],
+      "settings": {
+        "foreground": "#7aa2f7",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Preprocessor Directives (#include, #define) - frost cyan italic",
+      "scope": [
+        "keyword.control.directive",
+        "keyword.control.directive.include",
+        "punctuation.definition.directive"
+      ],
+      "settings": {
+        "foreground": "#4ecdc4",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Include headers (<iostream>, \"file.h\") - warm soft champagne",
+      "scope": [
+        "string.quoted.other.lt-gt.include",
+        "string.quoted.double.include"
+      ],
+      "settings": {
+        "foreground": "#e5c890",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Classes & Structs - royal emerald velvet",
+      "scope": [
+        "entity.name.type.class",
+        "entity.name.type.struct",
+        "entity.name.class",
+        "entity.name.type",
+        "support.type",
+        "support.class"
+      ],
+      "settings": {
+        "foreground": "#52b788",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Functions & Methods - rich malachite green",
+      "scope": [
+        "entity.name.function",
+        "support.function"
+      ],
+      "settings": {
+        "foreground": "#74c69d",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Parameters",
+      "scope": [
+        "variable.parameter"
+      ],
+      "settings": {
+        "foreground": "#95d5b2",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Constants & Macros - luminous mint",
+      "scope": [
+        "constant.other.macro",
+        "constant.language"
+      ],
+      "settings": {
+        "foreground": "#80eec0",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Strings - warm champagne",
+      "scope": [
+        "string.quoted",
+        "string"
+      ],
+      "settings": {
+        "foreground": "#e5c890"
+      }
+    },
+    {
+      "name": "Numbers - cool ice blue",
+      "scope": [
+        "constant.numeric"
+      ],
+      "settings": {
+        "foreground": "#7dcfff"
+      }
+    },
+    {
+      "name": "Properties & Object Keys",
+      "scope": [
+        "variable.other.property",
+        "variable.other.member",
+        "support.type.property-name"
+      ],
+      "settings": {
+        "foreground": "#7dd3fc"
+      }
+    },
+    {
+      "name": "Variables - clean pearl white",
+      "scope": [
+        "variable",
+        "variable.other"
+      ],
+      "settings": {
+        "foreground": "#e2e8f0"
+      }
+    }
+  ]
+}

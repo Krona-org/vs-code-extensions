@@ -1,0 +1,45 @@
+{
+  "name": "emerald-syntax",
+  "displayName": "Emerald Syntax",
+  "description": "Minimal syntax highlighting overlay featuring emerald types, pine comments, cyan macros, and warm champagne highlights. Works on top of any theme!",
+  "version": "0.1.0",
+  "publisher": "local-developer",
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "syntax",
+    "cpp",
+    "emerald",
+    "semantic",
+    "overlay",
+    "highlighting"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "emerald-syntax.toggle",
+        "title": "Emerald Syntax: Переключить подсветку синтаксиса (Toggle)"
+      },
+      {
+        "command": "emerald-syntax.enable",
+        "title": "Emerald Syntax: Включить поверх любой темы"
+      },
+      {
+        "command": "emerald-syntax.disable",
+        "title": "Emerald Syntax: Выключить (вернуть цвета темы)"
+      }
+    ]
+  },
+  "scripts": {
+    "package": "npx @vscode/vsce package --no-yarn"
+  }
+}

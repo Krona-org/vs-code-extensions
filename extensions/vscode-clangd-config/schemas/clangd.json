@@ -1,0 +1,179 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Clangd Configuration File",
+  "description": "Configuration schema for Clangd language server (.clangd files)",
+  "type": "object",
+  "properties": {
+    "If": {
+      "type": "object",
+      "description": "Conditions under which this block applies",
+      "properties": {
+        "PathMatch": {
+          "description": "A regex or list of regexes matching source files",
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } }
+          ]
+        },
+        "PathExclude": {
+          "description": "A regex or list of regexes matching files to exclude",
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } }
+          ]
+        }
+      }
+    },
+    "CompileFlags": {
+      "type": "object",
+      "description": "Flags passed to clang parser and compiler",
+      "properties": {
+        "Add": {
+          "type": "array",
+          "description": "List of flags to append to compile command (e.g. -std=c++20, -I..., --target=...)",
+          "items": { "type": "string" }
+        },
+        "Remove": {
+          "type": "array",
+          "description": "List of flags or regexes to remove from compile command",
+          "items": { "type": "string" }
+        },
+        "CompilationDatabase": {
+          "type": "string",
+          "description": "Directory containing compile_commands.json"
+        },
+        "Compiler": {
+          "type": "string",
+          "description": "Executable name or path to replace compiler in compile commands"
+        }
+      }
+    },
+    "Diagnostics": {
+      "type": "object",
+      "description": "Diagnostics configuration",
+      "properties": {
+        "Suppress": {
+          "type": "array",
+          "description": "Warning names or regexes to suppress (e.g. -Wunused-variable)",
+          "items": { "type": "string" }
+        },
+        "ClangTidy": {
+          "type": "object",
+          "description": "Clang-Tidy integration settings",
+          "properties": {
+            "Add": {
+              "type": "array",
+              "description": "Clang-Tidy check patterns to enable",
+              "items": { "type": "string" }
+            },
+            "Remove": {
+              "type": "array",
+              "description": "Clang-Tidy check patterns to disable",
+              "items": { "type": "string" }
+            },
+            "CheckOptions": {
+              "type": "object",
+              "description": "Check-specific options for Clang-Tidy",
+              "additionalProperties": { "type": "string" }
+            },
+            "FastCheckFilter": {
+              "type": "string",
+              "enum": ["Strict", "Loose", "None"],
+              "description": "Filter checks by speed"
+            }
+          }
+        },
+        "UnusedIncludes": {
+          "type": "string",
+          "enum": ["Strict", "None", "Experiment"],
+          "description": "Diagnose unused #include directives"
+        },
+        "MissingIncludes": {
+          "type": "string",
+          "enum": ["Strict", "None"],
+          "description": "Diagnose missing #include directives"
+        }
+      }
+    },
+    "Index": {
+      "type": "object",
+      "description": "Project indexing configuration",
+      "properties": {
+        "Background": {
+          "type": "string",
+          "enum": ["Build", "Skip"],
+          "description": "Whether to build index in background"
+        },
+        "StandardLibrary": {
+          "type": "boolean",
+          "description": "Index the standard library for completions"
+        }
+      }
+    },
+    "Completion": {
+      "type": "object",
+      "description": "Code completion configuration",
+      "properties": {
+        "AllScopes": {
+          "type": "boolean",
+          "description": "Show completions from all scopes even if not yet imported/used"
+        }
+      }
+    },
+    "Hover": {
+      "type": "object",
+      "description": "Hover tooltip configuration",
+      "properties": {
+        "ShowAKA": {
+          "type": "boolean",
+          "description": "Show type aliases / desugared types"
+        }
+      }
+    },
+    "InlayHints": {
+      "type": "object",
+      "description": "Inlay hints configuration",
+      "properties": {
+        "Enabled": {
+          "type": "boolean",
+          "description": "Enable inlay hints"
+        },
+        "ParameterNames": {
+          "type": "boolean",
+          "description": "Show parameter names in function calls"
+        },
+        "DeducedTypes": {
+          "type": "boolean",
+          "description": "Show deduced types for auto variables"
+        },
+        "Designators": {
+          "type": "boolean",
+          "description": "Show designators in aggregate initializers"
+        },
+        "BlockEnd": {
+          "type": "boolean",
+          "description": "Show comments at the end of closing braces"
+        },
+        "DefaultArguments": {
+          "type": "boolean",
+          "description": "Show default argument values"
+        },
+        "TypeNameLimit": {
+          "type": "integer",
+          "description": "Limit characters for type names in hints"
+        }
+      }
+    },
+    "Documentation": {
+      "type": "object",
+      "description": "Documentation comment parsing and formatting configuration",
+      "properties": {
+        "CommentFormat": {
+          "type": "string",
+          "enum": ["Doxygen", "Clang", "PlainText"],
+          "description": "Format for comment parsing (e.g. Doxygen)"
+        }
+      }
+    }
+  }
+}

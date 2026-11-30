@@ -1,0 +1,66 @@
+{
+  "name": "vscode-clangd-config",
+  "displayName": "Clangd Config Assistant",
+  "description": "Создание .clangd в один клик из контекстного меню папки: автоопределение компилятора, Qt и compile_commands.json.",
+  "version": "0.2.0",
+  "publisher": "danila",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "clangd",
+    "c++",
+    "qt",
+    "mingw",
+    "cmake"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "clangdConfig.create",
+        "title": "Создать .clangd",
+        "category": "Clangd"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "clangdConfig.create",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation@9"
+        }
+      ]
+    },
+    "languages": [
+      {
+        "id": "yaml",
+        "filenames": [
+          ".clangd"
+        ]
+      }
+    ],
+    "yamlValidation": [
+      {
+        "fileMatch": ".clangd",
+        "url": "./schemas/clangd.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  }
+}

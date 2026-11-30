@@ -1,0 +1,157 @@
+{
+  "name": "vscode-cmake-generator",
+  "displayName": "CMake Generator for C/C++ & Qt",
+  "description": "Smart CMakeLists.txt generator and updater for C/C++ and Qt projects with file explorer context menu integration.",
+  "version": "0.1.6",
+  "publisher": "marus",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Build Systems"
+  ],
+  "keywords": [
+    "cmake",
+    "c++",
+    "qt",
+    "generator",
+    "build",
+    "cmakelists"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cmake-generator.create",
+        "title": "CMake: Создать CMakeLists.txt",
+        "category": "CMake Generator"
+      },
+      {
+        "command": "cmake-generator.update",
+        "title": "CMake: Обновить CMakeLists.txt",
+        "category": "CMake Generator"
+      },
+      {
+        "command": "cmake-generator.generatePresets",
+        "title": "CMake: Создать / Обновить CMakePresets.json",
+        "category": "CMake Generator"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "cmake-generator.create",
+          "group": "navigation@10"
+        },
+        {
+          "command": "cmake-generator.update",
+          "group": "navigation@11"
+        },
+        {
+          "command": "cmake-generator.generatePresets",
+          "group": "navigation@12"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "cmake-generator.create"
+        },
+        {
+          "command": "cmake-generator.update"
+        },
+        {
+          "command": "cmake-generator.generatePresets"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "CMake Generator",
+      "properties": {
+        "cmakeGenerator.defaultCppStandard": {
+          "type": "string",
+          "default": "17",
+          "enum": [
+            "11",
+            "14",
+            "17",
+            "20",
+            "23"
+          ],
+          "description": "Default C++ standard for generated CMakeLists.txt"
+        },
+        "cmakeGenerator.cmakeMinimumVersion": {
+          "type": "string",
+          "default": "3.16",
+          "description": "Minimum CMake version specified in cmake_minimum_required"
+        },
+        "cmakeGenerator.qtVersion": {
+          "type": "string",
+          "default": "Auto",
+          "enum": [
+            "Auto",
+            "Qt5",
+            "Qt6"
+          ],
+          "description": "Qt version preference when Qt includes or files are detected"
+        },
+        "cmakeGenerator.additionalSourceDirectories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Additional source directories to scan (relative to workspace root or absolute, e.g. ['../dcsinclude'])"
+        },
+        "cmakeGenerator.generateWindowsDeploy": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically append windeployqt post-build deployment for Qt executables on Windows"
+        },
+        "cmakeGenerator.autoUpdateOnFileChange": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically update CMakeLists.txt when project files are created or deleted"
+        },
+        "cmakeGenerator.ignorePatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "build",
+            ".git",
+            ".vscode",
+            ".clangd",
+            "node_modules",
+            "bin",
+            "obj",
+            "dist"
+          ],
+          "description": "Folders or patterns to ignore during source scanning"
+        },
+        "cmakeGenerator.autoOpenAfterGenerate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically open the CMakeLists.txt file in editor after creation or update"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --no-dependencies",
+    "build": "tsc -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.24.0",
+    "typescript": "^5.3.3"
+  }
+}

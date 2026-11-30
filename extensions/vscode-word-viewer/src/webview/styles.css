@@ -1,0 +1,497 @@
+/* Word Document Viewer - Modern Aesthetic Styles */
+
+:root {
+    --bg-canvas: var(--vscode-editor-background, #1e1e1e);
+    --toolbar-bg: var(--vscode-editorWidget-background, #252526);
+    --toolbar-border: var(--vscode-editorWidget-border, #333333);
+    --toolbar-fg: var(--vscode-foreground, #cccccc);
+    --toolbar-btn-hover: var(--vscode-toolbar-hoverBackground, rgba(90, 93, 94, 0.31));
+    --toolbar-btn-active: var(--vscode-toolbar-activeBackground, rgba(99, 102, 103, 0.45));
+    --accent-color: var(--vscode-focusBorder, #007acc);
+    --badge-bg: var(--vscode-badge-background, #007acc);
+    --badge-fg: var(--vscode-badge-foreground, #ffffff);
+    
+    /* Paper Variables (Light / Classic Paper Mode) */
+    --paper-bg: #ffffff;
+    --paper-fg: #000000;
+    --paper-shadow: 0 4px 16px rgba(0, 0, 0, 0.2), 0 1px 4px rgba(0, 0, 0, 0.12);
+    --paper-border: #d0d0d0;
+    --table-border: #999999;
+    --table-header-bg: #f5f5f7;
+    --table-zebra-bg: #fafafa;
+}
+
+/* Dark Page Mode */
+body.theme-dark-doc {
+    --paper-bg: #242424;
+    --paper-fg: #e0e0e0;
+    --paper-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+    --paper-border: #383838;
+    --table-border: #444444;
+    --table-header-bg: #2d2d2d;
+    --table-zebra-bg: #282828;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
+    background-color: var(--bg-canvas);
+    color: var(--toolbar-fg);
+}
+
+#app-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+/* ==========================================================================
+   Header Toolbar
+   ========================================================================== */
+#viewer-toolbar {
+    height: 44px;
+    background: var(--toolbar-bg);
+    border-bottom: 1px solid var(--toolbar-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    user-select: none;
+    z-index: 100;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.toolbar-left {
+    min-width: 180px;
+    overflow: hidden;
+}
+
+.file-badge {
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.file-badge.doc-legacy {
+    background: #d97706;
+}
+
+.file-name {
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--toolbar-fg);
+}
+
+/* Center Page Navigation */
+.toolbar-center {
+    display: flex;
+    align-items: center;
+    background: rgba(128, 128, 128, 0.1);
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(128, 128, 128, 0.15);
+}
+
+.page-counter {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    margin: 0 4px;
+}
+
+#current-page-input {
+    width: 44px;
+    height: 24px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--vscode-input-background, #3c3c3c);
+    color: var(--vscode-input-foreground, #cccccc);
+    border: 1px solid var(--vscode-input-border, #444444);
+    border-radius: 4px;
+    outline: none;
+}
+
+#current-page-input:focus {
+    border-color: var(--accent-color);
+}
+
+/* Tool Buttons */
+.tool-btn {
+    background: transparent;
+    border: none;
+    color: var(--toolbar-fg);
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.tool-btn:hover {
+    background: var(--toolbar-btn-hover);
+}
+
+.tool-btn:active {
+    background: var(--toolbar-btn-active);
+    transform: scale(0.96);
+}
+
+.toolbar-divider {
+    width: 1px;
+    height: 18px;
+    background: var(--toolbar-border);
+    margin: 0 4px;
+}
+
+.zoom-text {
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 44px;
+    text-align: center;
+}
+
+/* ==========================================================================
+   Search Bar Overlay
+   ========================================================================== */
+.search-overlay {
+    position: absolute;
+    top: 52px;
+    right: 24px;
+    background: var(--vscode-editorWidget-background, #252526);
+    border: 1px solid var(--vscode-editorWidget-border, #454545);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    border-radius: 6px;
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 150;
+    animation: fadeIn 0.15s ease-out;
+}
+
+.search-overlay.hidden {
+    display: none;
+}
+
+#search-input {
+    background: var(--vscode-input-background, #3c3c3c);
+    color: var(--vscode-input-foreground, #cccccc);
+    border: 1px solid var(--vscode-input-border, #555555);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 13px;
+    width: 200px;
+    outline: none;
+}
+
+#search-input:focus {
+    border-color: var(--accent-color);
+}
+
+#search-results-count {
+    font-size: 12px;
+    color: #999999;
+    min-width: 45px;
+}
+
+.search-btn {
+    background: transparent;
+    border: none;
+    color: var(--toolbar-fg);
+    width: 24px;
+    height: 24px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-btn:hover {
+    background: var(--toolbar-btn-hover);
+}
+
+/* ==========================================================================
+   Document Viewport & Scaler
+   ========================================================================== */
+#document-viewport {
+    flex: 1;
+    overflow: auto;
+    position: relative;
+    padding: 30px 16px;
+}
+
+/* margin:auto centers the pages when they fit and collapses to 0 when they overflow,
+   so the left edge stays reachable (justify-content:center would clip it) */
+#document-scaler {
+    transform-origin: top center;
+    width: max-content;
+    margin: 0 auto;
+}
+
+/* Center Word shapes that specify mso-position-horizontal:center */
+[style*="mso-position-horizontal:center"],
+[style*="mso-position-horizontal: center"] {
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    margin-left: 0 !important;
+}
+
+/* Figure centering and cropped images are handled in main.ts (applyDocumentPostFixes);
+   no blanket img / div:has(img) rules here, they fought docx-preview's own positioning. */
+
+#document-content {
+    min-width: 200px;
+}
+
+/* Compatibility Banner */
+.doc-compat-banner {
+    width: 210mm;
+    max-width: 100%;
+    margin: 0 auto 20px auto;
+    background: rgba(217, 119, 6, 0.15);
+    border-left: 4px solid #d97706;
+    padding: 10px 16px;
+    border-radius: 4px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--toolbar-fg);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.doc-compat-banner strong {
+    color: #f59e0b;
+}
+
+/* ==========================================================================
+   A4 Physical Paper Pages (.docx and .doc)
+   ========================================================================== */
+
+.docx-wrapper {
+    background: transparent !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+/* Docx pages keep the size/margins declared by the document (A4, Letter, landscape...).
+   Ensure standard A4 fallback dimensions and paper aesthetic. */
+.docx-wrapper > section.docx,
+.docx-page-sheet {
+    width: 210mm;
+    min-height: 297mm;
+    box-sizing: border-box;
+    background-color: var(--paper-bg) !important;
+    color: var(--paper-fg) !important;
+    box-shadow: var(--paper-shadow) !important;
+    border: 1px solid var(--paper-border) !important;
+    margin: 0 auto !important;
+    position: relative !important;
+    border-radius: 2px;
+    overflow: visible;
+    font-family: "Times New Roman", "Calibri", "Liberation Serif", serif;
+}
+
+/* Allow landscape orientation when specified */
+.docx-wrapper > section.docx[style*="width: 8"],
+.docx-wrapper > section.docx[style*="width: 297mm"],
+.docx-page-sheet[style*="width: 8"],
+.docx-page-sheet[style*="width: 297mm"] {
+    width: 297mm;
+    min-height: 210mm;
+}
+
+/* Prevent Word empty paragraph vertical spacing from collapsing to 0 */
+.docx p:empty,
+.docx p:has(> span:empty:only-child) {
+    min-height: 1.4em;
+}
+
+/* Legacy .doc title page styling */
+.doc-title-page {
+    text-align: center;
+}
+.doc-title-page p, .doc-title-page h1, .doc-title-page h2 {
+    text-align: center !important;
+}
+
+/* Legacy .doc pages are fixed A4 */
+.doc-page {
+    width: 210mm;
+    max-width: 100%;
+    min-height: 297mm;
+    box-sizing: border-box;
+    background-color: var(--paper-bg);
+    color: var(--paper-fg);
+    box-shadow: var(--paper-shadow);
+    border: 1px solid var(--paper-border);
+    margin: 0 auto 24px auto;
+    position: relative;
+    border-radius: 2px;
+    overflow: visible;
+    font-family: "Times New Roman", "Calibri", "Liberation Serif", serif;
+}
+
+.docx-wrapper > section.docx > article,
+.docx-page-sheet > article {
+    overflow: visible;
+}
+
+/* Word tab stops alignment helper */
+.docx-tab {
+    display: inline-block;
+    min-width: 1em;
+}
+
+/* For DOC legacy pages, give standard margins */
+.doc-page {
+    padding: 20mm 25mm 20mm 25mm !important;
+}
+
+/* Dark mode font contrast safeguard in docx */
+body.theme-dark-doc .docx-wrapper > section.docx,
+body.theme-dark-doc .docx-page-sheet,
+body.theme-dark-doc .doc-page {
+    color: var(--paper-fg) !important;
+}
+
+body.theme-dark-doc .docx-wrapper > section.docx p,
+body.theme-dark-doc .docx-wrapper > section.docx span,
+body.theme-dark-doc .docx-page-sheet p,
+body.theme-dark-doc .docx-page-sheet span,
+body.theme-dark-doc .doc-page p,
+body.theme-dark-doc .doc-page span {
+    color: inherit;
+}
+
+/* Legacy doc footer */
+.doc-page-footer {
+    position: absolute;
+    bottom: 8mm;
+    left: 20mm;
+    right: 20mm;
+    text-align: center;
+    font-size: 11px;
+    color: #777777;
+    border-top: 1px solid rgba(128, 128, 128, 0.2);
+    padding-top: 5px;
+    font-family: var(--vscode-font-family, sans-serif);
+    user-select: none;
+}
+
+/* Typography preservation */
+.doc-page h1 {
+    font-size: 20px;
+    margin-bottom: 14px;
+    font-weight: 700;
+}
+
+.doc-page h2 {
+    font-size: 16px;
+    margin-top: 14px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.doc-page p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 12px;
+}
+
+.doc-table th,
+.doc-table td {
+    border: 1px solid var(--table-border);
+    padding: 6px 10px;
+    text-align: left;
+}
+
+.doc-table tr:first-child {
+    background-color: var(--table-header-bg);
+    font-weight: 600;
+}
+
+.doc-table tr:nth-child(even) {
+    background-color: var(--table-zebra-bg);
+}
+
+/* Text Search Highlight */
+.search-highlight {
+    background-color: #ffe600 !important;
+    color: #000000 !important;
+    border-radius: 2px;
+    padding: 0 1px;
+}
+
+.search-highlight.active {
+    background-color: #ff9800 !important;
+    outline: 2px solid #e65100;
+}
+
+/* Loading Spinner */
+.loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    color: var(--toolbar-fg);
+    gap: 16px;
+}
+
+.spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid rgba(128, 128, 128, 0.2);
+    border-top-color: var(--accent-color);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}

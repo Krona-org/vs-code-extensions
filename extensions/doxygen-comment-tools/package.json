@@ -1,0 +1,199 @@
+{
+  "name": "doxygen-comment-tools",
+  "displayName": "Doxygen Comment Tools",
+  "description": "Quickly insert Doxygen tags (/// @brief, @param, @return, ///< inline, etc.) and auto-generate documentation blocks for C/C++ functions.",
+  "version": "1.2.1",
+  "publisher": "danila",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Snippets",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "doxygen",
+    "c++",
+    "c",
+    "comments",
+    "documentation"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:c",
+    "onLanguage:cpp",
+    "onLanguage:cuda-cpp",
+    "onLanguage:objective-c",
+    "onLanguage:objective-cpp",
+    "onCommand:doxygen.insertBrief",
+    "onCommand:doxygen.insertDetails",
+    "onCommand:doxygen.insertParam",
+    "onCommand:doxygen.insertAllParams",
+    "onCommand:doxygen.insertReturn",
+    "onCommand:doxygen.insertNote",
+    "onCommand:doxygen.insertTParam",
+    "onCommand:doxygen.insertInlineComment",
+    "onCommand:doxygen.generateDoxygenBlock"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "doxygen.insertBrief",
+        "title": "Doxygen: Insert @brief",
+        "category": "Doxygen"
+      },
+      {
+        "command": "doxygen.insertDetails",
+        "title": "Doxygen: Insert @details",
+        "category": "Doxygen"
+      },
+      {
+        "command": "doxygen.insertParam",
+        "title": "Doxygen: Insert @param",
+        "category": "Doxygen"
+      },
+      {
+        "command": "doxygen.insertAllParams",
+        "title": "Doxygen: Insert All Missing @param",
+        "category": "Doxygen"
+      },
+      {
+        "command": "doxygen.insertReturn",
+        "title": "Doxygen: Insert @return",
+        "category": "Doxygen"
+      },
+      {
+        "command": "doxygen.insertNote",
+        "title": "Doxygen: Insert @note",
+        "category": "Doxygen"
+      },
+      {
+        "command": "doxygen.insertTParam",
+        "title": "Doxygen: Insert @tparam",
+        "category": "Doxygen"
+      },
+      {
+        "command": "doxygen.insertInlineComment",
+        "title": "Doxygen: Insert Inline (///<)",
+        "category": "Doxygen"
+      },
+      {
+        "command": "doxygen.generateDoxygenBlock",
+        "title": "Doxygen: Generate Block for Function",
+        "category": "Doxygen"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "doxygen.insertBrief",
+        "key": "alt+b",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "doxygen.insertDetails",
+        "key": "alt+d",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "doxygen.insertParam",
+        "key": "alt+p",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "doxygen.insertAllParams",
+        "key": "alt+shift+p",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "doxygen.insertReturn",
+        "key": "alt+r",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "doxygen.insertNote",
+        "key": "alt+n",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "doxygen.insertTParam",
+        "key": "alt+t",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "doxygen.insertInlineComment",
+        "key": "alt+/",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "doxygen.generateDoxygenBlock",
+        "key": "alt+shift+d",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "doxygen.submenu",
+          "group": "1_modification"
+        }
+      ],
+      "doxygen.submenu": [
+        {
+          "command": "doxygen.generateDoxygenBlock",
+          "group": "1_actions"
+        },
+        {
+          "command": "doxygen.insertBrief",
+          "group": "2_tags"
+        },
+        {
+          "command": "doxygen.insertDetails",
+          "group": "2_tags"
+        },
+        {
+          "command": "doxygen.insertParam",
+          "group": "2_tags"
+        },
+        {
+          "command": "doxygen.insertAllParams",
+          "group": "2_tags"
+        },
+        {
+          "command": "doxygen.insertReturn",
+          "group": "2_tags"
+        },
+        {
+          "command": "doxygen.insertNote",
+          "group": "2_tags"
+        },
+        {
+          "command": "doxygen.insertTParam",
+          "group": "2_tags"
+        },
+        {
+          "command": "doxygen.insertInlineComment",
+          "group": "2_tags"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "doxygen.submenu",
+        "label": "Doxygen Comments"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "@vscode/vsce": "^2.24.0",
+    "typescript": "^5.3.3"
+  }
+}

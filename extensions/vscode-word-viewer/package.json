@@ -1,0 +1,73 @@
+{
+  "name": "vscode-word-viewer",
+  "displayName": "Word Document Viewer",
+  "description": "High-fidelity offline viewer for DOCX and DOC (Word 97-2003) documents with A4 pagination, search, zoom, and theme support.",
+  "version": "0.1.0",
+  "publisher": "marus",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onCustomEditor:wordViewer.preview"
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "wordViewer.preview",
+        "displayName": "Word Document Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.docx"
+          },
+          {
+            "filenamePattern": "*.doc"
+          },
+          {
+            "filenamePattern": "*.dotx"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "wordViewer.openInWord",
+        "title": "Open with System Application",
+        "category": "Word Viewer"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "wordViewer.openInWord",
+          "when": "resourceExtname =~ /^\\.(docx?|dotx)$/i",
+          "group": "navigation@100"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "wordViewer.openInWord",
+          "when": "activeCustomEditorId == wordViewer.preview",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch"
+  },
+  "dependencies": {
+    "jsdom": "^30.1.2"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  }
+}
